@@ -113,6 +113,10 @@ make CC=clang kvm_guest.config
   -e E1000 \
   -e NETFILTER_ADVANCED \
   -e NF_CONNTRACK_MARK \
+  -e DRM \
+  -e DRM_BOCHS \
+  -e DRM_FBDEV_EMULATION \
+  -e DRM_VKMS \
   -d WERROR
 
 if [ "$ENHANCED" = "1" ]; then

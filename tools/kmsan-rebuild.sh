@@ -131,6 +131,8 @@ make CC=clang kvm_guest.config
   -d CRAMFS_MTD \
   -d ROMFS_BACKED_BY_BOTH \
   -d ROMFS_ON_MTD \
+  -e ZSWAP \
+  -e ZSWAP_DEFAULT_ON \
   -e NAMESPACES \
   -e UTS_NS \
   -e IPC_NS \
