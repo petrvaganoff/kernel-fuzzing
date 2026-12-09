@@ -14,7 +14,7 @@ qemu-system-x86_64 \
   -m 8G \
   -smp 10 \
   -kernel "$bzImage" \
-  -append 'console=ttyS0 root=/dev/sda rw earlyprintk=serial net.ifnames=0 nokaslr selinux=1 slub_debug=FZP panic_on_warn=1 oops=panic no_hash_pointers' \
+  -append 'console=ttyS0 root=/dev/sda rw earlyprintk=serial net.ifnames=0 nokaslr security=selinux enforcing=0 slub_debug=P oops=panic no_hash_pointers kmsan.panic=1' \
   -drive file="$qemuImage",format=raw \
   -net user,host=10.0.2.10,hostfwd=tcp:127.0.0.1:10021-:22 \
   -net nic,model=e1000 \
