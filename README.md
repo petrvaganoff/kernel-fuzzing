@@ -62,3 +62,4 @@ See `tools/` for kernel rebuild scripts:
 
 - [docs/SANITIZERS.md](docs/SANITIZERS.md) — KASAN / KMSAN / KCSAN overview
 - [docs/CORPUS.md](docs/CORPUS.md) — how to download and merge public syzbot corpora
+- [pkg/mgrconfig/config.go](https://github.com/google/syzkaller/blob/master/pkg/mgrconfig/config.go) — full reference for all syz-manager config options
