@@ -2,12 +2,15 @@
 
 set -e
 
-make mrproper
+OUT=$(git rev-parse --show-toplevel)/build-$(git branch --show-current)
+mkdir -p "$OUT"
 
-make CC=clang ARCH=x86_64 defconfig
-make CC=clang kvm_guest.config
+make O="$OUT" mrproper
 
-./scripts/config \
+make O="$OUT" CC=clang ARCH=x86_64 defconfig
+make O="$OUT" CC=clang kvm_guest.config
+
+./scripts/config --file "$OUT/.config" \
   -e KMSAN \
   -e KMSAN_CHECK_PARAM_RETVAL \
   -e PREEMPT_NONE \
@@ -150,5 +153,5 @@ make CC=clang kvm_guest.config
   -e NF_CONNTRACK_MARK \
   -d WERROR
 
-make CC=clang olddefconfig
-make CC=clang KCFLAGS="-g -fno-omit-frame-pointer" -j$(nproc)
+make O="$OUT" CC=clang olddefconfig
+make O="$OUT" CC=clang KCFLAGS="-g -fno-omit-frame-pointer" -j$(nproc)
